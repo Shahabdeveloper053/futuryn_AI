@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}My Assessment Results — Futuryn AI{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Your Career Assessment Results</h2>
+    <p class="text-muted mb-0">
+      {% if data %}
+        Generated on {{ data.assessment.submitted_at.strftime('%b %d, %Y at %I:%M %p') }} &bull; Education: {{ data.assessment.education_level }}
+      {% else %}
+        Complete the assessment to unlock ranked, rule-based career recommendations.
+      {% endif %}
+    </p>
+  </div>
+  <a href="{{ url_for('assessment.wizard') }}" class="btn btn-fy-primary rounded-pill px-4">
+    <i class="bi bi-arrow-repeat me-1"></i> {% if data %}Retake Assessment{% else %}Take Assessment{% endif %}
+  </a>
+</div>
+
+{% if not data %}
+  <div class="panel-card text-center py-5">
+    <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3" style="width:68px;height:68px;">
+      <i class="bi bi-clipboard2-data fs-2"></i>
+    </div>
+    <h4 class="fw-bold mb-2">No Assessment Results Yet</h4>
+    <p class="text-muted mx-auto mb-4" style="max-width:460px;">
+      Futuryn AI never shows placeholder scores. Complete the 5-step Career Assessment and our weighted engine will rank all 8 computing careers for you.
+    </p>
+    <a href="{{ url_for('assessment.wizard') }}" class="btn btn-fy-primary px-4 py-2">
+      Start Assessment Now <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+{% else %}
+  <!-- Success Banner (Screen 6) -->
+  <div class="results-banner d-flex align-items-center gap-3 mb-4">
+    <i class="bi bi-check-circle-fill fs-3 text-success"></i>
+    <div>
+      <div class="fw-bold">Great! Based on your interests, skills, education, and work preferences, here are your strongest career fits.</div>
+      <div class="small">Formula: 40% Interests + 30% Current Skills + 15% Education + 15% Work Style &amp; Goal (transparent rule-based weights from MySQL).</div>
+    </div>
+  </div>
+
+  <!-- Top 3 Career Match Cards -->
+  <h5 class="fw-bold mb-3">Top Career Matches</h5>
+  <div class="row g-3 mb-4">
+    {% for career in data.top_matches %}
+      <div class="col-md-4">
+        <div class="career-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge {% if loop.index == 1 %}bg-success{% else %}bg-primary{% endif %} rounded-pill px-3 py-2">
+              #{{ loop.index }} &bull; Match: {{ "%.1f"|format(career.match_score) }}%
+            </span>
+          </div>
+          <h5 class="fw-bold mb-1">{{ career.title }}</h5>
+          <div class="small text-muted mb-2">{{ career.category }}</div>
+          <p class="text-muted small flex-grow-1 mb-3">
+            {{ career.description[:130] }}{% if career.description|length > 130 %}...{% endif %}
+          </p>
+          <a href="{{ url_for('assessment.career_detail', slug=career.slug) }}" class="btn btn-fy-primary btn-sm w-100">
+            View Details &amp; Skill Gap <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Full Ranked Table with Transparent Component Breakdown -->
+  <div class="panel-card">
+    <h5 class="fw-bold mb-3">Full Career Ranking &amp; Score Breakdown</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr class="small text-uppercase text-muted">
+            <th>Rank</th>
+            <th>Career</th>
+            <th class="text-center">Interests (40%)</th>
+            <th class="text-center">Skills (30%)</th>
+            <th class="text-center">Education (15%)</th>
+            <th class="text-center">Work Style (15%)</th>
+            <th class="text-center">Total Match</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for career in data.matches %}
+            <tr>
+              <td class="fw-bold text-muted">#{{ loop.index }}</td>
+              <td>
+                <div class="fw-semibold">{{ career.title }}</div>
+                <div class="small text-muted">{{ career.category }}</div>
+              </td>
+              <td class="text-center">{{ "%.0f"|format(career.interest_score) }}%</td>
+              <td class="text-center">{{ "%.0f"|format(career.skill_score) }}%</td>
+              <td class="text-center">{{ "%.0f"|format(career.education_score) }}%</td>
+              <td class="text-center">{{ "%.0f"|format(career.workstyle_score) }}%</td>
+              <td class="text-center">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-bold">
+                  {{ "%.1f"|format(career.match_score) }}%
+                </span>
+              </td>
+              <td class="text-end">
+                <a href="{{ url_for('assessment.career_detail', slug=career.slug) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                  Details
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
