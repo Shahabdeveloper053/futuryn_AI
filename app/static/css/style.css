@@ -60,19 +60,6 @@ body {
   border-color: #fff;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--fy-blue-600), var(--fy-cyan-400));
-  color: #fff;
-  font-size: 1.15rem;
-  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
-}
-
 /* ---------- Landing Page (Screen 1) ---------- */
 .landing-nav {
   background: rgba(8, 18, 41, 0.92);
