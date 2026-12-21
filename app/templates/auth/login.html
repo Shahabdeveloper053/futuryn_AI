@@ -1,7 +1,12 @@
 {% extends "public_base.html" %}
 {% block title %}Login — Futuryn AI{% endblock %}
+{% block body_class %}login-page{% endblock %}
 
 {% block navbar %}
+<div class="pull-refresh-indicator" id="pullRefreshIndicator" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true">
+  <span class="pull-refresh-icon" aria-hidden="true"><i class="bi bi-arrow-clockwise"></i></span>
+  <span class="pull-refresh-label">Refreshing Futuryn AI...</span>
+</div>
 <nav class="navbar navbar-light bg-white border-bottom py-2">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="{{ url_for('main.landing') }}">
