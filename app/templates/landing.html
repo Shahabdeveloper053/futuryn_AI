@@ -1,0 +1,186 @@
+{% extends "public_base.html" %}
+{% block title %}Futuryn AI — Your Career, Our AI Guidance{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-dark landing-nav sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{{ url_for('main.landing') }}">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Futuryn AI" style="height:36px;width:auto;border-radius:6px;background:#fff;padding:2px;">
+      <span>Futuryn AI</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-controls="landingNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="landingNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('main.dashboard') }}" class="btn btn-fy-primary">Go to Dashboard</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="btn btn-link text-white text-decoration-none fw-semibold px-3">Login</a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-fy-primary">Get Started</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section (Screen 1) -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-eyebrow mb-3">
+          <i class="bi bi-stars"></i> Your Career, Our AI Guidance
+        </span>
+        <h1 class="hero-title mb-3">
+          Your Future<br><span class="text-accent">Starts Here</span>
+        </h1>
+        <p class="hero-subtitle mb-4">
+          Futuryn AI helps students discover the right career path, identify essential skill gaps, and build a clear step-by-step learning roadmap backed by transparent career-matching rules.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('auth.register') }}" class="btn btn-fy-primary btn-lg px-4">
+            Get Started Free <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="#how-it-works" class="btn btn-fy-outline-light btn-lg px-4">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5 offset-lg-1">
+        <div class="hero-visual-card">
+          <div class="small text-info fw-semibold text-uppercase mb-3" style="letter-spacing:0.06em;">
+            Guided Student Journey
+          </div>
+          <div class="signpost-pill signpost-career">
+            <span><i class="bi bi-compass me-2"></i>Career Match</span>
+            <i class="bi bi-arrow-right-circle"></i>
+          </div>
+          <div class="signpost-pill signpost-skills">
+            <span><i class="bi bi-layers me-2"></i>Skill Gap Check</span>
+            <i class="bi bi-arrow-right-circle"></i>
+          </div>
+          <div class="signpost-pill signpost-success">
+            <span><i class="bi bi-trophy me-2"></i>Learning Roadmap</span>
+            <i class="bi bi-check-circle"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Feature Cards matching Mockup -->
+<section id="features" class="feature-strip pb-5">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#edf4ff;color:#1d63ed;">
+            <i class="bi bi-cpu"></i>
+          </div>
+          <h6 class="fw-bold mb-1">Personalized Career Suggestions</h6>
+          <p class="text-muted small mb-0">
+            Transparent rule-based matching ranks careers using your interests, skills, education, and work style.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#eafaf2;color:#059669;">
+            <i class="bi bi-bar-chart-steps"></i>
+          </div>
+          <h6 class="fw-bold mb-1">Skill Gap Analysis</h6>
+          <p class="text-muted small mb-0">
+            Instantly compare your current skills against real career requirements to see what to learn next.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#fff6e8;color:#d97706;">
+            <i class="bi bi-signpost-split"></i>
+          </div>
+          <h6 class="fw-bold mb-1">Step-by-Step Learning Roadmap</h6>
+          <p class="text-muted small mb-0">
+            Follow ordered milestones per career with clear estimated durations. Interactive tracking arrives in the final phase.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#f2efff;color:#6d28d9;">
+            <i class="bi bi-chat-dots"></i>
+          </div>
+          <h6 class="fw-bold mb-1">AI Career Chatbot <span class="badge bg-light text-secondary border ms-1">Future</span></h6>
+          <p class="text-muted small mb-0">
+            Planned external AI API assistant for conversational Q&amp;A tailored to your matched career profile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">How Futuryn AI Works</h2>
+      <p class="text-muted mb-0">From student account to explainable career matches in three straightforward steps.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="panel-card h-100">
+          <div class="step-badge">1</div>
+          <h5 class="fw-bold">Create Your Account</h5>
+          <p class="text-muted mb-0">
+            Register securely with your name and email. Your passwords are hashed and stored safely in MySQL.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="panel-card h-100">
+          <div class="step-badge">2</div>
+          <h5 class="fw-bold">Complete Career Assessment</h5>
+          <p class="text-muted mb-0">
+            Share your main interests, current skills, education stage, work style, and post-graduation goal.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="panel-card h-100">
+          <div class="step-badge">3</div>
+          <h5 class="fw-bold">Review Matches &amp; Skill Gaps</h5>
+          <p class="text-muted mb-0">
+            Get ranked career matches computed by our rule-based engine, missing skills, and a structured roadmap preview.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About FYP Footer -->
+<footer id="about" class="py-4 mt-3 border-top bg-white">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Futuryn AI" style="height:28px;width:auto;border-radius:5px;background:#fff;padding:2px;">
+      <span class="fw-bold">Futuryn AI</span>
+      <span class="text-muted small">— Final Year Project, Institute of Computing, KUST</span>
+    </div>
+    <div class="text-muted small">
+      Mid-Term Defense Build &bull; HTML5, Bootstrap 5, Flask, MySQL
+    </div>
+  </div>
+</footer>
+{% endblock %}

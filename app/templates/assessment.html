@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Career Assessment — Futuryn AI{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Career Assessment</h2>
+    <p class="text-muted mb-0">Answer 5 quick steps so our rule-based engine can calculate your real career matches.</p>
+  </div>
+  <a href="{{ url_for('main.dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+  </a>
+</div>
+
+<div class="panel-card">
+  <!-- Progress Header -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <span id="wizardStepLabel" class="fw-semibold text-primary small">Step 1 of 5</span>
+    <span id="wizardStepPercent" class="text-muted small fw-semibold">20%</span>
+  </div>
+  <div class="wizard-progress-track mb-4">
+    <div id="wizardProgressBar" class="wizard-progress-fill" style="width: 20%;"></div>
+  </div>
+
+  <div id="wizardError" class="alert alert-warning py-2 px-3 small rounded-3 d-none" role="alert"></div>
+
+  <form id="assessmentForm" method="post" action="{{ url_for('assessment.submit') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% set q1 = payload.questions_by_step.get(1) %}
+    {% set q3 = payload.questions_by_step.get(3) %}
+    {% set q4 = payload.questions_by_step.get(4) %}
+    {% set q5 = payload.questions_by_step.get(5) %}
+
+    <!-- Step 1: Interests (multi up to 3) -->
+    <div class="wizard-step active" data-step="1">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-1">{{ q1.question_text if q1 else 'What are your main areas of interest?' }}</h4>
+          <p class="text-muted small mb-0">{{ q1.helper_text if q1 else 'Select up to 3 interests.' }}</p>
+        </div>
+        <span id="interestCount" class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">0 / 3 selected</span>
+      </div>
+      <div class="row g-3">
+        {% if q1 %}
+          {% for opt in q1.options %}
+            <div class="col-md-6">
+              <label class="option-tile w-100">
+                <input type="checkbox" class="form-check-input d-none" name="interest_ids" value="{{ opt.id }}">
+                <span class="option-icon-box"><i class="bi {{ opt.icon_class }}"></i></span>
+                <span class="fw-semibold flex-grow-1">{{ opt.label }}</span>
+                <i class="bi bi-check-circle-fill option-tile-check fs-5 text-muted opacity-50"></i>
+              </label>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Step 2: Current Skills (drives Skill Gap Analysis) -->
+    <div class="wizard-step" data-step="2">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-1">Which skills do you already have?</h4>
+          <p class="text-muted small mb-0">Optional — select any skills you are comfortable with so we can compute your exact skill gap.</p>
+        </div>
+        <span id="skillCount" class="badge bg-success-subtle text-success rounded-pill px-3 py-2">0 selected</span>
+      </div>
+
+      {% for category, skills in payload.skills_by_category.items() %}
+        <div class="mb-3">
+          <div class="small text-uppercase text-muted fw-bold mb-2" style="letter-spacing:0.05em;">{{ category }}</div>
+          <div class="d-flex flex-wrap gap-2">
+            {% for sk in skills %}
+              <label class="skill-chip-toggle">
+                <input type="checkbox" class="d-none" name="skill_ids" value="{{ sk.id }}">
+                <i class="bi bi-plus-circle"></i>
+                <span>{{ sk.name }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Step 3: Education Level -->
+    <div class="wizard-step" data-step="3">
+      <h4 class="fw-bold mb-1">{{ q3.question_text if q3 else 'What is your current education level?' }}</h4>
+      <p class="text-muted small mb-3">{{ q3.helper_text if q3 else 'Choose one option.' }}</p>
+      <div class="row g-3">
+        {% if q3 %}
+          {% for opt in q3.options %}
+            <div class="col-md-6">
+              <label class="option-tile w-100">
+                <input type="radio" class="form-check-input d-none" name="education_id" value="{{ opt.id }}">
+                <span class="option-icon-box"><i class="bi {{ opt.icon_class }}"></i></span>
+                <span class="fw-semibold flex-grow-1">{{ opt.label }}</span>
+                <i class="bi bi-check-circle-fill option-tile-check fs-5 text-muted opacity-50"></i>
+              </label>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Step 4: Work Style -->
+    <div class="wizard-step" data-step="4">
+      <h4 class="fw-bold mb-1">{{ q4.question_text if q4 else 'How do you prefer to work?' }}</h4>
+      <p class="text-muted small mb-3">{{ q4.helper_text if q4 else 'Choose one option.' }}</p>
+      <div class="row g-3">
+        {% if q4 %}
+          {% for opt in q4.options %}
+            <div class="col-md-6">
+              <label class="option-tile w-100">
+                <input type="radio" class="form-check-input d-none" name="workstyle_id" value="{{ opt.id }}">
+                <span class="option-icon-box"><i class="bi {{ opt.icon_class }}"></i></span>
+                <span class="fw-semibold flex-grow-1">{{ opt.label }}</span>
+                <i class="bi bi-check-circle-fill option-tile-check fs-5 text-muted opacity-50"></i>
+              </label>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Step 5: Primary Career Goal -->
+    <div class="wizard-step" data-step="5">
+      <h4 class="fw-bold mb-1">{{ q5.question_text if q5 else 'What is your primary career goal?' }}</h4>
+      <p class="text-muted small mb-3">{{ q5.helper_text if q5 else 'Choose one option to finish.' }}</p>
+      <div class="row g-3">
+        {% if q5 %}
+          {% for opt in q5.options %}
+            <div class="col-md-6">
+              <label class="option-tile w-100">
+                <input type="radio" class="form-check-input d-none" name="goal_id" value="{{ opt.id }}">
+                <span class="option-icon-box"><i class="bi {{ opt.icon_class }}"></i></span>
+                <span class="fw-semibold flex-grow-1">{{ opt.label }}</span>
+                <i class="bi bi-check-circle-fill option-tile-check fs-5 text-muted opacity-50"></i>
+              </label>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+      <button type="button" id="wizardBackBtn" class="btn btn-outline-secondary rounded-3 px-4" disabled>
+        <i class="bi bi-arrow-left me-1"></i> Back
+      </button>
+      <button type="button" id="wizardNextBtn" class="btn btn-fy-primary px-4">
+        Next <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+      <button type="submit" id="wizardSubmitBtn" class="btn btn-fy-primary px-4 d-none">
+        <i class="bi bi-stars me-1"></i> Calculate My Matches
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/assessment.js') }}"></script>
+{% endblock %}

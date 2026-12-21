@@ -1,0 +1,691 @@
+/* ============================================================================
+   Futuryn AI - Custom Theme Stylesheet (matches approved UI/UX reference)
+   Built on top of Bootstrap 5.3
+   ============================================================================ */
+
+:root {
+  --fy-navy-950: #081229;
+  --fy-navy-900: #0b1633;
+  --fy-navy-800: #11224d;
+  --fy-blue-600: #1d63ed;
+  --fy-blue-700: #154cc0;
+  --fy-cyan-400: #22d3ee;
+  --fy-cyan-500: #0ea5e9;
+  --fy-canvas: #f4f7fc;
+  --fy-surface: #ffffff;
+  --fy-border: #e4ebf5;
+  --fy-text: #0f172a;
+  --fy-muted: #64748b;
+  --fy-sidebar-width: 248px;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--fy-text);
+  background-color: var(--fy-canvas);
+  overflow-x: hidden;
+}
+
+/* ---------- Buttons & Brand ---------- */
+.btn-fy-primary {
+  background: var(--fy-blue-600);
+  border-color: var(--fy-blue-600);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.62rem 1.35rem;
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.btn-fy-primary:hover,
+.btn-fy-primary:focus {
+  background: var(--fy-blue-700);
+  border-color: var(--fy-blue-700);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(29, 99, 237, 0.25);
+}
+
+.btn-fy-outline-light {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.62rem 1.35rem;
+}
+
+.btn-fy-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: #fff;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--fy-blue-600), var(--fy-cyan-400));
+  color: #fff;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+/* ---------- Landing Page (Screen 1) ---------- */
+.landing-nav {
+  background: rgba(8, 18, 41, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.landing-nav .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+.landing-nav .nav-link:hover {
+  color: #fff;
+}
+
+.hero-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(34, 211, 238, 0.22), transparent 38%),
+    radial-gradient(circle at 18% 82%, rgba(29, 99, 237, 0.32), transparent 44%),
+    linear-gradient(135deg, #071026 0%, #0d1f4b 58%, #102a63 100%);
+  color: #fff;
+  padding: 5.2rem 0 5.6rem;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #bae6fd;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .text-accent {
+  color: #38bdf8;
+}
+
+.hero-subtitle {
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 1.08rem;
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+.hero-visual-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+
+.signpost-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.signpost-pill:last-child {
+  margin-bottom: 0;
+}
+
+.signpost-career {
+  background: linear-gradient(90deg, #0ea5e9, #2563eb);
+  color: #fff;
+}
+
+.signpost-skills {
+  background: linear-gradient(90deg, #1d4ed8, #4f46e5);
+  color: #fff;
+  margin-left: 1.25rem;
+}
+
+.signpost-success {
+  background: linear-gradient(90deg, #10b981, #059669);
+  color: #fff;
+  margin-left: 2.25rem;
+}
+
+.feature-strip {
+  margin-top: -2.6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.feature-card {
+  background: var(--fy-surface);
+  border: 1px solid var(--fy-border);
+  border-radius: 16px;
+  padding: 1.4rem 1.25rem;
+  height: 100%;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.step-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e8f1ff;
+  color: var(--fy-blue-600);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+/* ---------- Auth Split Pages (Screens 2 & 3) ---------- */
+.auth-wrapper {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding: 2.2rem 0;
+}
+
+.auth-card {
+  background: var(--fy-surface);
+  border: 1px solid var(--fy-border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(11, 22, 51, 0.09);
+}
+
+.auth-form-panel {
+  padding: 2.6rem 2.8rem;
+}
+
+.auth-side-light {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(29, 99, 237, 0.14), transparent 50%),
+    linear-gradient(160deg, #eef5ff 0%, #dbeafe 100%);
+  color: var(--fy-navy-900);
+  padding: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-side-navy {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(56, 189, 248, 0.25), transparent 46%),
+    linear-gradient(165deg, #071026 0%, #0f2558 65%, #1d4ed8 100%);
+  color: #fff;
+  padding: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-input-group .input-group-text {
+  background: #f8fafc;
+  border-color: #d8e2f0;
+  color: #64748b;
+  border-radius: 10px 0 0 10px;
+}
+
+.auth-input-group .form-control {
+  background: #f8fafc;
+  border-color: #d8e2f0;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+}
+
+.auth-input-group .form-control:focus {
+  background: #fff;
+  border-color: var(--fy-blue-600);
+  box-shadow: 0 0 0 0.2rem rgba(29, 99, 237, 0.14);
+}
+
+.password-toggle-btn {
+  background: #f8fafc;
+  border: 1px solid #d8e2f0;
+  border-left: 0;
+  color: #64748b;
+  border-radius: 0 10px 10px 0;
+}
+
+/* ---------- Authenticated App Shell & Sidebar (Screen 4) ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.fy-sidebar {
+  width: var(--fy-sidebar-width);
+  background: linear-gradient(180deg, var(--fy-navy-900) 0%, var(--fy-navy-950) 100%);
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  padding: 1.25rem 0.9rem;
+  transition: transform 0.22s ease;
+}
+
+.fy-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0.4rem 0.55rem 1.3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+.fy-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fy-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.fy-nav-link.active {
+  background: var(--fy-blue-600);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(29, 99, 237, 0.35);
+}
+
+.fy-nav-link.is-soon {
+  color: #7c8da6;
+  cursor: default;
+}
+
+.fy-nav-link.is-soon:hover {
+  background: transparent;
+  color: #7c8da6;
+}
+
+.soon-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+  padding: 0.16rem 0.42rem;
+  border-radius: 999px;
+}
+
+.fy-logout-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fy-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+}
+
+.fy-main {
+  flex: 1;
+  margin-left: var(--fy-sidebar-width);
+  min-width: 0;
+  padding: 1.75rem 2rem 2.5rem;
+}
+
+.fy-mobile-topbar {
+  display: none;
+  background: var(--fy-navy-900);
+  color: #fff;
+  padding: 0.8rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 18, 41, 0.55);
+  z-index: 1035;
+}
+
+/* ---------- Dashboard Cards ---------- */
+.user-avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fy-blue-600), var(--fy-cyan-500));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-card {
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid transparent;
+  height: 100%;
+}
+
+.kpi-blue {
+  background: #edf4ff;
+  border-color: #d6e6ff;
+}
+
+.kpi-green {
+  background: #eafaf2;
+  border-color: #c8f1dc;
+}
+
+.kpi-amber {
+  background: #fff6e8;
+  border-color: #fde4bc;
+}
+
+.kpi-purple {
+  background: #f2efff;
+  border-color: #e0d9ff;
+}
+
+.kpi-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 0.25rem;
+}
+
+.panel-card {
+  background: var(--fy-surface);
+  border: 1px solid var(--fy-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+}
+
+.career-card {
+  background: var(--fy-surface);
+  border: 1px solid var(--fy-border);
+  border-radius: 16px;
+  padding: 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.career-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+/* ---------- Responsive (Screen 12) ---------- */
+@media (max-width: 991.98px) {
+  .auth-form-panel {
+    padding: 2rem 1.5rem;
+  }
+
+  .fy-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .fy-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.show {
+    display: block;
+  }
+
+  .fy-mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .fy-main {
+    margin-left: 0;
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .signpost-skills {
+    margin-left: 0.5rem;
+  }
+
+  .signpost-success {
+    margin-left: 1rem;
+  }
+}
+
+/* ---------- Phase 3: Career Assessment Wizard (Screen 5) ---------- */
+.wizard-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.wizard-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fy-blue-600), var(--fy-cyan-500));
+  transition: width 0.25s ease;
+}
+
+.wizard-step {
+  display: none;
+}
+
+.wizard-step.active {
+  display: block;
+}
+
+.option-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1.5px solid #d8e2f0;
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  height: 100%;
+  user-select: none;
+}
+
+.option-tile:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.option-tile input:checked ~ .option-tile-check,
+.option-tile.selected .option-tile-check {
+  color: var(--fy-blue-600);
+}
+
+.option-tile.selected {
+  border-color: var(--fy-blue-600);
+  background: #eef5ff;
+  box-shadow: 0 4px 14px rgba(29, 99, 237, 0.12);
+}
+
+.option-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: var(--fy-blue-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.option-tile.selected .option-icon-box {
+  background: var(--fy-blue-600);
+  color: #fff;
+}
+
+.skill-chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1.5px solid #d8e2f0;
+  background: #fff;
+  color: var(--fy-text);
+  border-radius: 999px;
+  padding: 0.44rem 0.9rem;
+  font-size: 0.87rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.skill-chip-toggle:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.skill-chip-toggle.selected {
+  border-color: #059669;
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+}
+
+/* ---------- Phase 3: Results & Career Detail (Screens 6 & 7) ---------- */
+.results-banner {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #065f46;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+
+.skill-badge-have {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.skill-badge-need {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.roadmap-step-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--fy-border);
+  border-radius: 14px;
+  background: #fff;
+  margin-bottom: 0.85rem;
+}
+
+.roadmap-step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e8f1ff;
+  color: var(--fy-blue-600);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
