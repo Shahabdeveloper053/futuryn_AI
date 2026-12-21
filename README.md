@@ -1,8 +1,4 @@
-# Futuryn AI
-
-<<<<<<< HEAD
-=======
-# Futuryn AI
+Futuryn AI
 
 >>>>>>> 8283b63937a84568c29ab28c85657f0659cd18bc
 <div align="center">
